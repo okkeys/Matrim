@@ -8,6 +8,7 @@ Lay out artwork on a mat, assign paths to pen or blade steps, and run them over 
 
 [![Support on Fourthwall](https://img.shields.io/badge/Support_on_Fourthwall-6A42E8?style=flat-square)](https://okish-shop.fourthwall.com/products/matrim-studio)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-FF6433?style=flat-square&logo=ko-fi&logoColor=white)](https://ko-fi.com/ok_keys)
+[![GitHub Sponsors](https://img.shields.io/badge/GitHub_Sponsors-EA4AAA?style=flat-square&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/okkeys)
 
 [![Website](https://img.shields.io/badge/okkeys.net-24292f?style=flat-square)](https://okkeys.net/)
 [![Bluesky](https://img.shields.io/badge/Bluesky-0285FF?style=flat-square&logo=bluesky&logoColor=white)](https://bsky.app/profile/okkeys.net)
