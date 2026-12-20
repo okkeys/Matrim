@@ -6,7 +6,7 @@
 
 Import vector or raster art, assign steps paths to pen colors or blade, and run them over USB on a Cricut in easy steps **(only tested on 2006 Expression)**.
 
-[![Buy a copy on Fourthwall](https://img.shields.io/badge/Support_on_Fourthwall-6A42E8?style=flat-square)](https://okish-shop.fourthwall.com/products/matrim-studio)
+[![Buy a copy on Fourthwall](https://img.shields.io/badge/Support_on_Fourthwall-6A42E8?style=flat-square)](https://okish-shop.fourthwall.com/products/matrim)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-FF6433?style=flat-square&logo=ko-fi&logoColor=white)](https://ko-fi.com/ok_keys)
 [![GitHub Sponsors](https://img.shields.io/badge/GitHub_Sponsors-EA4AAA?style=flat-square&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/okkeys)
 
@@ -28,7 +28,7 @@ Download **Universal** from the [latest release](https://github.com/okkeys/Matri
 
 Unzip the download and drag **Matrim Studio** to Applications. If macOS blocks the first launch, go to **System Settings → Privacy & Security** and click **Open Anyway**.
 
-Optional Paid version for those who want to support (no special features)! $9.99 [![Buy a copy on Fourthwall](https://img.shields.io/badge/Support_on_Fourthwall-6A42E8?style=flat-square)](https://okish-shop.fourthwall.com/products/matrim-studio)
+Optional Paid version for those who want to support (no special features)! $9.99 [![Buy a copy on Fourthwall](https://img.shields.io/badge/Support_on_Fourthwall-6A42E8?style=flat-square)](https://okish-shop.fourthwall.com/products/matrim)
 
 <p>
 <img src="docs/images/expression-mat.jpg" width="48%" alt="The black outline and shadows finished on the mat">
