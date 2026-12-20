@@ -27,6 +27,7 @@ macOS 14 or later · Apple silicon and Intel
 Download **Universal** from the [latest release](https://github.com/okkeys/Matrim/releases/latest). Separate Apple silicon and Intel ZIPs are also available.
 
 Unzip the download and drag **Matrim Studio** to Applications. If macOS blocks the first launch, go to **System Settings → Privacy & Security** and click **Open Anyway**.
+Optional Paid version for those who want to support (no special features)! $9.99 [![Buy a copy on Fourthwall](https://img.shields.io/badge/Support_on_Fourthwall-6A42E8?style=flat-square)](https://okish-shop.fourthwall.com/products/matrim-studio)
 
 <p>
 <img src="docs/images/expression-mat.jpg" width="48%" alt="The black outline and shadows finished on the mat">
