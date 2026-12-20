@@ -39,8 +39,7 @@ Unzip the download and drag **Matrim Studio** to Applications. If macOS blocks t
 - **Cricut Personal** on firmware 1.31 or 1.34 can run pen steps only, and that support is experimental.
 - **Any other cutter or plotter**: export each step as an SVG and open it in that machine’s software.
 
-The [archived Cricut DesignStudio installer](https://archive.org/download/font-update-v-121009/CDS_10404220.exe) contains Expression firmware. Normal use requires no firmware update.
-
+This [archived Cricut DesignStudio installer](https://archive.org/download/font-update-v-121009/CDS_10404220.exe) from archive.org contains Expression firmware. Using app without cricut, like just for importing and exporting doesnt require this software.
 ## Examples
 
 ### Basic shapes
