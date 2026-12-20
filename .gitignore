@@ -1,0 +1,13 @@
+/build/
+/Software/Build/
+/Software/Runtime/
+/Software/Native/Runtime/
+/Software/Native/reference_packets
+/Software/Stock-USB/DesignStudio/
+__pycache__/
+*.pyc
+.DS_Store
+*.log
+*.dmg
+*.pkg
+*.exe

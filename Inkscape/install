@@ -1,0 +1,17 @@
+#!/bin/bash
+set -euo pipefail
+matrim_extensions="${HOME}/Library/Application Support/org.inkscape.Inkscape/config/inkscape/extensions"
+mkdir -p "$matrim_extensions"
+matrim_source="$(cd "$(dirname "$0")" && pwd)"
+for legacy in send_to_clipper.py send_to_clipper.inx; do
+    if [ -e "$matrim_extensions/$legacy" ]; then
+        mv "$matrim_extensions/$legacy" "$matrim_extensions/$legacy.backup-$(date +%Y%m%d-%H%M%S)"
+    fi
+done
+for matrim_name in send_to_matrim.py send_to_matrim.inx; do
+    if [ -e "$matrim_extensions/$matrim_name" ]; then
+        cp -p "$matrim_extensions/$matrim_name" "$matrim_extensions/$matrim_name.backup-$(date +%Y%m%d-%H%M%S)"
+    fi
+    cp "$matrim_source/$matrim_name" "$matrim_extensions/$matrim_name"
+done
+printf 'Installed. Inkscape loads extensions at its next normal launch.\n'

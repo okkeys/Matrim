@@ -1,0 +1,125 @@
+#!/bin/bash
+set -euo pipefail
+matrim_root="$(cd "$(dirname "$0")" && pwd)"
+cd "$matrim_root"
+case "${1:-}" in
+    ""|--install)
+        [[ $# -le 1 ]] || exit 2
+        matrim_python=python3
+        matrim_venv=Software/Native/Runtime
+        ;;
+    --release)
+        if [[ $# -ne 2 || ! -x "$2" ]]; then
+            printf 'Usage: ./build-app --release /path/to/standalone/bin/python3\n' >&2
+            exit 2
+        fi
+        matrim_python="$2"
+        matrim_venv=build/release-venv
+        ;;
+    *)
+        printf 'Usage: ./build-app [--install | --release /path/to/standalone/bin/python3]\n' >&2
+        exit 2
+        ;;
+esac
+mkdir -p Software/Build/libcutter/lib build
+matrim_arch="$("$matrim_python" -c 'import platform; print(platform.machine())')"
+matrim_target="$matrim_arch-apple-macosx14.0"
+xcrun clang -target "$matrim_target" -dynamiclib -I Software/Sources/libcutter/include Software/Sources/libcutter/lib/btea.c -o Software/Build/libcutter/lib/libcutter.dylib
+"$matrim_python" -m venv "$matrim_venv"
+matrim_python="$matrim_venv/bin/python"
+"$matrim_python" -m pip install --disable-pip-version-check -q -r Software/Native/requirements.txt
+"$matrim_python" Software/Native/build-reference.py
+"$matrim_python" Software/Native/test_backend.py
+"$matrim_python" Software/Native/cutter.py self-test
+xcrun swiftc -target "$matrim_target" Sources/StudioModel.swift Sources/StudioUpdates.swift Sources/StudioControls.swift Sources/StudioColors.swift Sources/StudioImport.swift Sources/StudioPatterns.swift Sources/StudioCanvas.swift Tests/main.swift -o build/model-tests -framework AppKit -framework Vision -framework CoreImage -framework CoreText
+build/model-tests
+"$matrim_python" Tests/test_inkscape.py
+"$matrim_python" Tests/test_illustrator.py
+matrim_output=build
+if [[ "${1:-}" == "--release" ]]; then
+    mkdir -p build/releases
+    matrim_output="$(mktemp -d build/releases/0.5.0.XXXXXX)"
+fi
+matrim_app="$matrim_root/$matrim_output/Matrim Studio.app"
+mkdir -p "$matrim_app/Contents/MacOS" "$matrim_app/Contents/Resources"
+xcrun swiftc -target "$matrim_target" -O Sources/StudioModel.swift Sources/StudioUpdates.swift Sources/StudioControls.swift Sources/StudioColors.swift Sources/StudioImport.swift Sources/StudioPatterns.swift Sources/StudioCanvas.swift Sources/StudioWorkflow.swift Sources/StudioIllustrator.swift Sources/StudioWorkspace.swift Sources/StudioMachine.swift Sources/StudioConversions.swift Sources/main.swift -o "$matrim_app/Contents/MacOS/MatrimStudio" -framework AppKit -framework Vision -framework CoreImage -framework CoreText -framework UniformTypeIdentifiers
+"$matrim_python" - "$matrim_root" "$matrim_app" "${1:-}" <<'PY'
+import pathlib, plistlib, shutil, sys, svgelements
+root, app = map(pathlib.Path,sys.argv[1:3])
+resources = app/'Contents/Resources'
+for relative in ['Software/Native/cutter.py','Software/Native/illustrator.py','Software/Native/settings.json','Software/Stock-USB/stock_update.py','Software/Build/libcutter/lib/libcutter.dylib','Software/Sources/licut/src/licut_io.cpp','Software/Sources/libcutter/lib/btea.c','Software/Sources/libcutter/include/btea.h','LICENSE','docs/SVGelements-LICENSE.txt','docs/Third-party.md','Software/Sources/libcutter/lib/COPYING','Software/Sources/libcutter/util/COPYING.util']:
+    target = resources/relative; target.parent.mkdir(parents=True,exist_ok=True); shutil.copy2(root/relative,target)
+backend_python = pathlib.Path(sys._base_executable).resolve()
+if sys.argv[3] == '--release':
+    standalone = pathlib.Path(sys.base_prefix)
+    if backend_python.parent != standalone/'bin':
+        raise SystemExit('Release builds require a native python-build-standalone install.')
+    runtime = resources/'Python'
+    version = f'python{sys.version_info.major}.{sys.version_info.minor}'
+    (runtime/'bin').mkdir(parents=True)
+    shutil.copy2(backend_python, runtime/'bin'/version)
+    if (standalone/'BUILD').is_file(): shutil.copy2(standalone/'BUILD', runtime/'BUILD')
+    shutil.copytree(standalone/'lib', runtime/'lib', symlinks=True,
+                    ignore=shutil.ignore_patterns('site-packages','__pycache__','pkgconfig','.DS_Store'))
+    backend_python = pathlib.Path('Python/bin')/version
+from importlib import metadata
+vendor = resources/'Software/Native/vendor'
+for name in ('svgelements','pypdf','pymupdf','picosvg','skia-pathops','lxml','absl-py'):
+    distribution = metadata.distribution(name)
+    for entry in distribution.files:
+        if '..' in entry.parts or '__pycache__' in entry.parts or entry.suffix == '.pyc': continue
+        dest = vendor / entry
+        dest.parent.mkdir(parents=True,exist_ok=True)
+        shutil.copy2(distribution.locate_file(entry),dest)
+shutil.copytree(root/'Resources',resources,dirs_exist_ok=True)
+shutil.copytree(root/'LICENSES',resources/'LICENSES',dirs_exist_ok=True)
+shutil.copytree(root/'Patterns',resources/'Patterns',dirs_exist_ok=True,ignore=shutil.ignore_patterns('*.py','__pycache__'))
+if (root/'docs/Guide.html').exists(): shutil.copy2(root/'docs/Guide.html',resources/'Guide.html')
+info = {'CFBundleName':'Matrim Studio','CFBundleDisplayName':'Matrim Studio','CFBundleExecutable':'MatrimStudio','CFBundleIconFile':'MatrimStudio.icns','CFBundleIdentifier':'net.okkeys.matrimstudio','CFBundleVersion':'8','CFBundleShortVersionString':'0.5.0','CFBundlePackageType':'APPL','NSHighResolutionCapable':True,'LSMinimumSystemVersion':'14.0','MatrimPython':str(backend_python),'CFBundleDocumentTypes':[{'CFBundleTypeName':'Matrim Studio Project','CFBundleTypeRole':'Editor','LSItemContentTypes':['net.okkeys.matrimstudio.document']},{'CFBundleTypeName':'Artwork','CFBundleTypeRole':'Viewer','LSItemContentTypes':['public.svg-image','public.image','com.adobe.pdf','com.adobe.illustrator.ai-image','com.adobe.postscript']}],'UTExportedTypeDeclarations':[{'UTTypeIdentifier':'net.okkeys.matrimstudio.document','UTTypeDescription':'Matrim Studio Project','UTTypeConformsTo':['public.json'],'UTTypeTagSpecification':{'public.filename-extension':['cutter','clipper']}}]}
+with (app/'Contents/Info.plist').open('wb') as f: plistlib.dump(info,f)
+if sys.argv[3] == '--release':
+    private_paths = {str(pathlib.Path.home()).encode(), str(root).encode(), str(standalone).encode()}
+    for file in app.rglob('*'):
+        if file.is_file():
+            data = file.read_bytes()
+            if any(path in data for path in private_paths):
+                raise SystemExit(f'Local build path in {file.relative_to(app)}. Use a fresh upstream standalone Python archive.')
+PY
+# Vendored wheels can be universal; keep only this build's slice, then sign every nested binary.
+find "$matrim_app/Contents/Resources" -type f \( -name '*.so' -o -name '*.dylib' \) -exec sh -c '[ "$(lipo -archs "$1" 2>/dev/null | wc -w)" -gt 1 ] && lipo -thin "$2" "$1" -output "$1" || true' _ {} "$matrim_arch" \;
+find "$matrim_app/Contents/Resources" -type f -exec sh -c 'lipo -archs "$1" >/dev/null 2>&1 && codesign --force --sign - "$1" || true' _ {} \;
+codesign --force --sign - "$matrim_app"
+codesign --verify --deep --strict "$matrim_app"
+if [[ "${1:-}" == "--release" ]]; then
+    matrim_archive="$matrim_root/$matrim_output/Matrim-Studio-0.5.0-macOS-$matrim_arch.zip"
+    ditto --norsrc --noextattr --noqtn -c -k --keepParent "$matrim_app" "$matrim_archive"
+    shasum -a 256 "$matrim_archive"
+fi
+printf 'Built: %s\n' "$matrim_app"
+if [ "${1:-}" = "--install" ]; then
+    python3 - "$matrim_app" <<'PY'
+import pathlib, shutil, subprocess, sys, uuid
+source = pathlib.Path(sys.argv[1])
+target = pathlib.Path.home()/'Applications/Matrim Studio.app'
+previous = (target, target.with_name('Clipper Studio.app'))
+if subprocess.run(['pgrep','-x','MatrimStudio|ClipperStudio'],capture_output=True).returncode == 0:
+    raise SystemExit('Save and quit the app before installing.')
+target.parent.mkdir(parents=True,exist_ok=True)
+staged = target.with_name('.Matrim Studio.install-'+uuid.uuid4().hex+'.app')
+shutil.copytree(source,staged,symlinks=True)
+backups = []
+try:
+    for app in previous:
+        if app.exists():
+            backup = app.with_name(f'.matrim-backup-{uuid.uuid4().hex}')
+            app.rename(backup)
+            backups.append((app,backup))
+    staged.rename(target)
+except OSError:
+    for app,backup in reversed(backups): backup.rename(app)
+    raise
+for _,backup in backups: print('Previous app backup:',backup)
+subprocess.run(['codesign','--verify','--deep','--strict',str(target)],check=True)
+print('Installed:',target)
+PY
+fi

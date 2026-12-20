@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matrim Studio Help</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 1rem/1.6 system-ui; max-width: 46rem; margin: 3rem auto; padding: 0 1.25rem; }
+  h1, h2 { line-height: 1.2; }
+  li + li { margin-top: .35em; }
+  kbd { font: inherit; font-weight: 600; }
+</style>
+<main>
+<h1>Matrim Studio Help</h1>
+<p>Arrange artwork on a mat, then preview and run pen or blade steps one at a time.</p>
+<nav aria-label="Guide contents">
+  <a href="#install">Install</a> · <a href="#import">Import</a> · <a href="#layers">Layers</a> · <a href="#steps">Steps</a> ·
+  <a href="#images">Images</a> · <a href="#cutters">Cutters</a> · <a href="#shortcuts">Shortcuts</a> ·
+  <a href="#inkscape">Inkscape</a> · <a href="#updates">Updates</a> · <a href="#troubleshooting">Troubleshooting</a>
+</nav>
+
+<h2 id="install">Install</h2>
+<p>Download the <b>Universal</b> ZIP from the <a href="https://github.com/okkeys/Matrim/releases/latest">latest release</a> unless you know you want the Apple silicon (<code>arm64</code>) or Intel (<code>x86_64</code>) one. Unzip it and drag <b>Matrim Studio</b> to Applications. The first time you open it, macOS stops it because it isn’t notarized. Go to <b>System Settings → Privacy &amp; Security</b> and click <b>Open Anyway</b>.</p>
+
+<h2 id="import">Import artwork</h2>
+<ul>
+  <li><b>SVG.</b> Use <b>File → Import Artwork</b>. Convert text and effects to plain paths in your vector editor first. Linked images and SVG filters are not imported.</li>
+  <li><b>Adobe Illustrator or layered PDF.</b> Save the Illustrator file with <b>Create PDF Compatible File</b> checked, or open a layered PDF. Choose an artboard, then pick the layers you want. Visible layers start checked. Paths stay editable and are grouped by source layer. Imported colors are assigned to pen steps.</li>
+  <li><b>Images.</b> Import a PNG or another image that macOS can open to trace an outline, make color layers, or add a pattern. The preview shows what the selected settings produce.</li>
+</ul>
+
+<h3>Try a layered file</h3>
+<ol>
+  <li>Open the <a href="https://github.com/okkeys/Matrim/blob/main/Examples/Layered-artboards.pdf">layered artboard example</a>, then choose the rectangular artboard.</li>
+  <li>Import Frame, Blue shapes, and Coral details. Leave Alternate unchecked to skip the green circle.</li>
+  <li>Look under <b>Layers</b> for the groups and under <b>Steps</b> for the three pen colors. Preview each step to see which parts the pen will draw.</li>
+</ol>
+
+<h2 id="layers">Arrange the mat and layers</h2>
+<ol>
+  <li>Choose a mat in <b>Mat &amp; Machine</b>. If your paper is smaller than the mat, use <b>Paper</b> to mark its position. The paper guide is a placement reference, not a sensor or toolpath.</li>
+  <li>Select artwork on the mat or in <b>Layers</b>. Use the transform controls to enter position, size, or angle. Use rulers and snapping to line things up.</li>
+  <li>Use the eye and lock controls to hide layers or prevent edits. Use <b>New Part</b> to organize related layers, <b>Raise</b> and <b>Lower</b> to change their order, or <b>Split Paths</b> to edit subpaths separately.</li>
+  <li>Save a <code>.cutter</code> project to keep artwork, layers, steps, mat dimensions, and image settings.</li>
+</ol>
+
+<h2 id="steps">Draw, cut, or export</h2>
+<ol>
+  <li>In <b>Steps</b>, add a <b>Cutter</b> or <b>Marker</b> step. Assign the layers it should use and put the steps in the order you want.</li>
+  <li>Use <b>Preview</b> to check the selected step. If you use another cutter app, choose <b>File → Export Step SVG</b> and open the exported paths there.</li>
+  <li>For a USB job, choose <b>Identify</b> in <b>Mat &amp; Machine</b>. Leave the port blank when only one USB serial device is present. If more than one appears, select the cutter's port explicitly.</li>
+  <li>Load the mat. Install the tool for the current step, confirm placement, set pressure and speed on the cutter, and stay within reach of its STOP control. Each step needs its own confirmation.</li>
+</ol>
+<p>Test scale and origin with a pen on scrap before using a blade. <b>Default Position</b> returns to a reference point on the loaded mat. It does not recalibrate sensors.</p>
+
+<h2 id="images">Trace and pattern tools</h2>
+<p>Use <b>Convert</b> to trace an outline, make color or value layers, or fill a silhouette with a pattern. Adjust the mask, spacing, and angle in the preview. For a custom pattern, import a plain SVG tile. Use <b>Edit Image Style</b> to change the saved settings later.</p>
+
+<h2 id="cutters">Cutters</h2>
+<p>Matrim Studio was built for the Cricut Expression. Use <b>Identify</b> to check your machine before running a job. For another cutter, export a step as SVG and open it in your cutter’s software.</p>
+
+<h2 id="shortcuts">Keyboard shortcuts</h2>
+<ul>
+  <li><kbd>V</kbd> selects Move, <kbd>H</kbd> selects Hand, and <kbd>R</kbd> selects Rotate.</li>
+  <li><kbd>Esc</kbd> clears selection. Arrow keys nudge by 1 mm. Hold <kbd>Shift</kbd> to nudge by 10 mm.</li>
+  <li><kbd>Command–P</kbd> previews the selected step.</li>
+</ul>
+
+<h2 id="inkscape">Send artwork from Inkscape</h2>
+<p><a href="https://inkscape.org/">Inkscape</a> is a separate editor. Matrim Studio does not need it to import SVGs or run jobs.</p>
+<p>For a shortcut, download <code>Matrim-Studio-0.5.0-source.tar.gz</code> from the <a href="https://github.com/okkeys/Matrim/releases/latest">latest release</a>, open it, and in Terminal run <code>./Inkscape/install</code> from its folder. Then reopen Inkscape. Choose <b>Extensions → Matrim Studio → Send to Matrim Studio</b> to open an SVG copy without starting a job.</p>
+<h2 id="updates">Updates</h2>
+<p>Choose <b>Matrim Studio → Check for Updates</b>. The app checks the latest public GitHub release only when you ask. If a newer release is available, open its GitHub page and download it yourself. The app does not automatically download updates or replace itself. The GitHub and Fourthwall copies work the same way.</p>
+<h2 id="troubleshooting">Troubleshooting</h2>
+<ul>
+  <li>If a cutter is not detected, reconnect it, turn it on, and try <b>Identify</b>. Close any other app using the same USB port.</li>
+  <li>If a job is refused, check that the mat is loaded and the selected step fits on the mat and inside any paper guide.</li>
+</ul>
+</main>
+</html>

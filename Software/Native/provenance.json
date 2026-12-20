@@ -1,0 +1,11 @@
+{
+  "date": "2026-11-17",
+  "architecture": "arm64",
+  "gui": "AppKit; local GPL-2.0-or-later source",
+  "libcutter_revision": "d7711ed396aac542781fc4c81dbe6d0eb787b3fd",
+  "licut_revision": "033a0363af741c123835a10512cf0a56bda01379",
+  "licut_license_evidence": "https://sourceforge.net/projects/licut/ GPLv2",
+  "svgelements": "1.9.6 MIT",
+  "serial": "1983478N1; native IOSSIOSPEED64; 1ms character spacing",
+  "cutting_evidence": "Not yet tested on hardware; no cut authorized without attended material/mat"
+}

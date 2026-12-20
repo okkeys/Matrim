@@ -1,0 +1,22 @@
+#!/bin/zsh
+# Merge the Apple silicon and Intel release apps into one Universal app and zip it.
+# Usage: Software/Native/universal-app <arm64 app> <x86_64 app> <output zip>
+set -euo pipefail
+arm="$1" intel="$2" archive="$3"
+work="$(mktemp -d)"
+trap 'rm -rf "$work"' EXIT
+app="$work/Matrim Studio.app"
+ditto "$arm" "$app"
+diff <(cd "$arm" && find . -type f | sort) <(cd "$intel" && find . -type f | sort) >/dev/null \
+    || { print -u2 "The two apps contain different files."; exit 1; }
+(cd "$arm" && find . -type f) | while IFS= read -r file; do
+    cmp -s "$arm/$file" "$intel/$file" && continue
+    # Text and package metadata differ only by architecture; the Apple silicon copy is kept.
+    lipo -create "$arm/$file" "$intel/$file" -output "$app/$file" 2>/dev/null || continue
+    [[ "$file" == *.a || "$file" == *.o ]] || codesign --force --sign - "$app/$file" 2>/dev/null
+done
+[[ "$(lipo -archs "$app/Contents/MacOS/MatrimStudio")" == "x86_64 arm64" ]] || { print -u2 "The app is not Universal."; exit 1; }
+codesign --force --sign - "$app"
+codesign --verify --deep --strict "$app"
+ditto --norsrc --noextattr --noqtn -c -k --keepParent "$app" "$archive"
+shasum -a 256 "$archive"

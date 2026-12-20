@@ -1,0 +1,83 @@
+{
+  "artworks" : [
+    {
+      "commands" : [
+        {
+          "points" : [
+            [
+              0,
+              0
+            ]
+          ],
+          "type" : "M"
+        },
+        {
+          "points" : [
+            [
+              25.4,
+              0
+            ]
+          ],
+          "type" : "L"
+        },
+        {
+          "points" : [
+            [
+              25.4,
+              25.4
+            ]
+          ],
+          "type" : "L"
+        },
+        {
+          "points" : [
+            [
+              0,
+              25.4
+            ]
+          ],
+          "type" : "L"
+        },
+        {
+          "points" : [
+            [
+              0,
+              0
+            ]
+          ],
+          "type" : "L"
+        }
+      ],
+      "enabled" : true,
+      "flipX" : false,
+      "flipY" : false,
+      "height" : 25.4,
+      "id" : "8B9C3DA1-2DB1-4FB4-80D9-0756EB8D21F9",
+      "intrinsicHeight" : 25.4,
+      "intrinsicWidth" : 25.4,
+      "name" : "Rectangle",
+      "rotation" : 0,
+      "step" : "7189B4FF-EB51-4ABE-814F-B532DC7DC01A",
+      "width" : 25.4,
+      "x" : 10,
+      "y" : 10
+    }
+  ],
+  "cutPasses" : 1,
+  "grid" : 5,
+  "matHeight" : 304.8,
+  "matWidth" : 304.8,
+  "showGrid" : true,
+  "snap" : false,
+  "steps" : [
+    {
+      "color" : "#222222",
+      "enabled" : true,
+      "id" : "7189B4FF-EB51-4ABE-814F-B532DC7DC01A",
+      "name" : "Step 1",
+      "tool" : "Cutter"
+    }
+  ],
+  "units" : "in",
+  "version" : 1
+}

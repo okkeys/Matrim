@@ -1,0 +1,214 @@
+{
+  "version": 1,
+  "matWidth": 304.8,
+  "matHeight": 304.8,
+  "units": "mm",
+  "grid": 5,
+  "snap": false,
+  "showGrid": true,
+  "steps": [
+    {
+      "id": "47da4c5a-c6cb-4c6b-b098-c403d4533ae1",
+      "name": "Cut outer shape",
+      "tool": "Cutter",
+      "color": "#222222",
+      "enabled": true
+    },
+    {
+      "id": "0915bc69-e19c-4e2f-945e-b065a676c1ac",
+      "name": "Blue marker detail",
+      "tool": "Marker",
+      "color": "#2255CC",
+      "enabled": true
+    },
+    {
+      "id": "cc9466b7-26a0-4191-bc8e-1b557c8c71a7",
+      "name": "Red marker accent",
+      "tool": "Marker",
+      "color": "#CC3344",
+      "enabled": true
+    }
+  ],
+  "artworks": [
+    {
+      "id": "14bf6529-18ac-4963-88de-9da390348f9f",
+      "name": "Outer cut",
+      "commands": [
+        {
+          "type": "M",
+          "points": [
+            [
+              0,
+              0
+            ]
+          ]
+        },
+        {
+          "type": "L",
+          "points": [
+            [
+              80,
+              0
+            ]
+          ]
+        },
+        {
+          "type": "L",
+          "points": [
+            [
+              80,
+              60
+            ]
+          ]
+        },
+        {
+          "type": "L",
+          "points": [
+            [
+              0,
+              60
+            ]
+          ]
+        },
+        {
+          "type": "L",
+          "points": [
+            [
+              0,
+              0
+            ]
+          ]
+        }
+      ],
+      "intrinsicWidth": 80,
+      "intrinsicHeight": 60,
+      "x": 40,
+      "y": 40,
+      "width": 80,
+      "height": 60,
+      "rotation": 0,
+      "flipX": false,
+      "flipY": false,
+      "enabled": true,
+      "group": null,
+      "step": "47da4c5a-c6cb-4c6b-b098-c403d4533ae1"
+    },
+    {
+      "id": "150d1c9d-1913-4b66-9a3f-e88f06480b27",
+      "name": "Blue triangle",
+      "commands": [
+        {
+          "type": "M",
+          "points": [
+            [
+              0,
+              30
+            ]
+          ]
+        },
+        {
+          "type": "L",
+          "points": [
+            [
+              20,
+              0
+            ]
+          ]
+        },
+        {
+          "type": "L",
+          "points": [
+            [
+              40,
+              30
+            ]
+          ]
+        },
+        {
+          "type": "L",
+          "points": [
+            [
+              0,
+              30
+            ]
+          ]
+        }
+      ],
+      "intrinsicWidth": 40,
+      "intrinsicHeight": 30,
+      "x": 50,
+      "y": 50,
+      "width": 40,
+      "height": 30,
+      "rotation": 0,
+      "flipX": false,
+      "flipY": false,
+      "enabled": true,
+      "group": null,
+      "step": "0915bc69-e19c-4e2f-945e-b065a676c1ac"
+    },
+    {
+      "id": "a08b9b27-606a-4148-a914-9f340bcc5f6d",
+      "name": "Red diamond",
+      "commands": [
+        {
+          "type": "M",
+          "points": [
+            [
+              0,
+              8
+            ]
+          ]
+        },
+        {
+          "type": "L",
+          "points": [
+            [
+              8,
+              0
+            ]
+          ]
+        },
+        {
+          "type": "L",
+          "points": [
+            [
+              16,
+              8
+            ]
+          ]
+        },
+        {
+          "type": "L",
+          "points": [
+            [
+              8,
+              16
+            ]
+          ]
+        },
+        {
+          "type": "L",
+          "points": [
+            [
+              0,
+              8
+            ]
+          ]
+        }
+      ],
+      "intrinsicWidth": 16,
+      "intrinsicHeight": 16,
+      "x": 94,
+      "y": 76,
+      "width": 16,
+      "height": 16,
+      "rotation": 0,
+      "flipX": false,
+      "flipY": false,
+      "enabled": true,
+      "group": null,
+      "step": "cc9466b7-26a0-4191-bc8e-1b557c8c71a7"
+    }
+  ]
+}
