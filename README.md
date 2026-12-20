@@ -73,7 +73,7 @@ Artwork by [@CheeseBurgon](https://bsky.app/profile/cheeseburgon.bsky.social).
 <img src="docs/images/expression-finished.jpg" width="32%" alt="A finished card with a red spiral fill behind the lettering">
 </p>
 
-This app is still a work in progress and may have issues.
+**(!)** This app is still work in progress and has issues. do not expect frequent updates unless there is alot of interest.
 
 ## Features
 
