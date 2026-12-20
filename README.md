@@ -1,6 +1,6 @@
 ![Matrim Studio icon](docs/images/matrim-icon.png)
 
-# Matrim Studio
+# Matrim Studio 0.5.0
 
 [Documentation](docs/project-guide.md)
 
